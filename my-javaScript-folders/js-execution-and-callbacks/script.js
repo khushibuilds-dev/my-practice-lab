@@ -60,27 +60,101 @@ divideButton.addEventListener("click", function(){
 });
 
 
-// // download file
-// const downloadButton = document.getElementById("downloadBtn");
-// const status = document.getElementById("status");
+ // download file
+ const downloadButton = document.getElementById("downloadBtn");
+const status = document.getElementById("status");
 
-// function startDownload(callback) {
-//   status.textContent = "Downloading... ⏳";
+ function startDownload(callback) {
+       status.textContent = "Downloading... ⏳";
 
-//   setTimeout(function() {
-//     status.textContent = "Download Complete! ✅";
-//     callback(); 
-//   }, 3000);
-// }
-
-
-// function openFile() {
-//   document.body.style.backgroundColor = "lightgreen";
-// }
-
-// downloadButton.addEventListener("click", function() {
-//   startDownload(openFile);
-// });
+   setTimeout(function() {
+     status.textContent = "Download Complete! ✅";
+   callback(); 
+   }, 3000);
+ }
 
 
+ function openFile() {
+   document.body.style.backgroundColor = "lightgreen";
+ }
+ downloadButton.addEventListener("click", function() {
+   startDownload(openFile);
+ });
 
+
+
+// ONLINE PAYMENT CHECKER
+
+
+
+function makepayment(amount){
+    return new Promise((resolve, reject) => {
+        let balance = 1000;
+        if(amount > balance) {
+            reject("Insufficient funds");
+        } else {
+            resolve("Payment successful");
+        }
+    });
+}
+    let amount = 500;
+
+    makepayment(amount)
+        .then((message) => {
+            console.log(message);
+        })
+        .catch((error) => {
+            console.log(error);
+        });
+
+
+        // promise chaining 
+
+function loginUser(username){
+    return new Promise((resolve, reject) => {
+        if(username  === "admin") {
+            resolve("User ID: 12345");
+        } else {
+            reject("Invalid username");
+        }
+    });
+} 
+
+function getDashboard(userId){
+    return new Promise ((resolve, reject) => {
+        resolve(`Welcome to the dashboard, User Id: ${userId}`);
+
+    });
+
+
+}
+
+loginUser("admin")
+.then((userId) => {
+    return getDashboard(userId);
+})
+.then((message) => {
+    console.log(message);
+})
+.catch((error) => {
+    console.log(error);
+});
+
+
+function checkMarks(marks){
+    return new Promise ((resolve, reject) => {
+        if(marks >= 40) {
+            resolve("Pass");
+        } else {
+            reject("Fail");
+        }
+    })
+}
+
+checkMarks(45)
+.then((result) => {
+    console.log(result);
+})
+.catch((error) => {
+    console.log(error);
+});

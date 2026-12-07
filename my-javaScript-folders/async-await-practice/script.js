@@ -34,3 +34,13 @@ function placeOrder(order) {
         }, 2000);
     });
 }
+
+
+async function  getJoke() {
+   let response = await fetch("https://dummyjson.com/c/3029-d29f-4014-9fb4-9e3f8c1b6d4a");
+   let data = await response.json();
+   console.log(data.setup + " " + data.punchline);
+
+}
+
+getJoke();

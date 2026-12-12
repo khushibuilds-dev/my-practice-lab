@@ -387,7 +387,7 @@ function pathCountWithSpaceComplexity(n, m) {
   for (let row = 1; row < n; row++) {
     // 3. Har row ke andar, column 1 se start karenge (kyuki col 0 hamesha 1 hi rahega).
 
-    for (let col = 1; co < m; col++) {
+    for (let col = 1; col < m; col++) {
       // Current cell ki nayi value = purani value (jo upar se aayi) + pichli value (jo left se aayi)
       // Yahan hum jahan hain (dp[col]) usme theek apne peeche wale (dp[col-1]) ko add kar rahe hain.
 
@@ -417,3 +417,70 @@ function array11(nums, index){
 
   return array11(nums, index+1);
 }
+
+// find maximum or minimum element 
+ let arr = [1,23,42,12,11]
+
+ let max = arr[0];
+ let min = arr[0];
+
+ for(let i=0; i<arr.length; i++){
+  if(arr[i]>max){
+    max = arr[i]
+  }
+
+  if(arr[i]<min){
+    min= arr[i]
+  }
+ }
+
+ console.log(`Min: ${min}  Max: ${max}`);
+
+//  Array reverse
+
+let arr1 = [1,2,3,4,5,6,7,8,9];
+
+let left = 0;
+let right = arr1.length-1;
+
+while(left<right){
+  [arr1[left], arr1[right]] = [arr1[right], arr1[left]];
+  left++;
+  right--;
+}
+
+console.log(arr1);
+
+// second largest 
+
+let arr2 = [12, ,34, 56, 2, 46, 7];
+
+let first = -Infinity;
+let second = -Infinity;
+
+for(let num of arr2){
+  if(num>first){
+    second = first;
+    first = num
+  } else if(num>second && num<first){
+    second = num;
+  }
+}
+console.log(second);
+
+// Question 6: Array mein jo numbers ek se zyada baar aaye hain (duplicates), unhe print karein.
+// Example: [4, 3, 2, 7, 8, 2, 3, 1] -> Output: [2, 3]
+
+const arr6 = [1,3,4,5,223,43];
+const visited = new Set();
+const duplicates = new Set();
+
+for (let num of arr6) {
+    if (visited.has(num)) {
+        duplicates.add(num);
+    } else {
+        visited.add(num);
+    }
+}
+
+console.log([...duplicates]); // Output: [2, 3]

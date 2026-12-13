@@ -484,3 +484,93 @@ for (let num of arr6) {
 }
 
 console.log([...duplicates]); // Output: [2, 3]
+
+// Question 4: Array ke sabhi 0 ko end mein le jayein, baaki numbers ka order wahi rehna chahiye.
+// Example: [0, 1, 0, 3, 12] -> [1, 3, 12, 0, 0]
+
+const arr4 =[56,3,0,0,76,4];
+let pos = 0;
+
+for (let i = 0; i < arr4.length; i++) {
+    if (arr4[i] !== 0) {
+        [arr4[pos], arr4[i]] = [arr4[i], arr4[pos]];
+        pos++;
+    }
+}
+
+console.log(arr4); // Output: [1, 3, 12, 0, 0]
+
+// ==========================================
+// 1. Array mein se sabse bada (Largest) number find karein
+// ==========================================
+const numbers =;
+
+const maxNum = Math.max(...numbers);
+console.log("Largest Number:", maxNum); // Output: 89
+
+
+// ==========================================
+// 2. Array ko bina reverse() method use kiye ulta (Reverse) karein
+// ==========================================
+const originalArr =;
+const reversedArr = [];
+
+for (let i = originalArr.length - 1; i >= 0; i--) {
+  reversedArr.push(originalArr[i]);
+}
+console.log("Reversed Array:", reversedArr); // Output: [5, 4, 3, 2, 1]
+
+
+// ==========================================
+// 3. Array mein se duplicate elements hatayein (Remove Duplicates)
+// ==========================================
+const duplicateArr =;
+
+const uniqueArr = [...new Set(duplicateArr)];
+console.log("Unique Array:", uniqueArr); // Output: [10, 20, 30, 40, 50]
+
+
+// ==========================================
+// 4. Array ke sabhi numbers ka total sum (jod) nikalein (reduce use karke)
+// ==========================================
+const marks =;
+
+const totalMarks = marks.reduce((acc, current) => acc + current, 0);
+console.log("Total Marks:", totalMarks); // Output: 395
+
+
+// ==========================================
+// 5. Sirf Even (sam) numbers ko filter karke naya array banayein
+// ==========================================
+const mixedNumbers =;
+
+const evenNumbers = mixedNumbers.filter((num) => num % 2 === 0);
+console.log("Even Numbers:", evenNumbers); // Output: [22, 44, 66]
+
+
+// ==========================================
+// 6. Array mein second largest (doosra sabse bada) number dhundhein
+// ==========================================
+const scores =;
+
+// Pehle unique values nikal kar descending order mein sort karein
+const sortedScores = [...new Set(scores)].sort((a, b) => b - a);
+console.log("Second Largest:", sortedScores[1]); // Output: 40
+
+
+// ==========================================
+// 7. Nested array ko single flat array mein badlein
+// ==========================================
+const nestedArr = [1, [2, 3], [4, [5, 6]]];
+
+const flatArr = nestedArr.flat(Infinity);
+console.log("Flat Array:", flatArr); // Output: [1, 2, 3, 4, 5, 6]
+
+
+// ==========================================
+// 8. Check karein ki array mein koi specific element maujood hai ya nahi
+// ==========================================
+const fruits = ["apple", "banana", "mango", "orange"];
+
+const hasMango = fruits.includes("mango");
+console.log("Is Mango present?:", hasMango); // Output: true

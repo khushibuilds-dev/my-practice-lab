@@ -574,3 +574,78 @@ const fruits = ["apple", "banana", "mango", "orange"];
 
 const hasMango = fruits.includes("mango");
 console.log("Is Mango present?:", hasMango); // Output: true
+
+/* ============================================================================
+Question 1: Print Array in Reverse Order Recursively
+Ek array 'arr' aur uska size 'n' diya gaya hai. Recursion ka use karke 
+array ke elements ko reverse order mein single line mein print karein.
+Example: Input: [1, 2, 3, 4] -> Output: 4 3 2 1
+============================================================================ */
+function printReverse(arr, i) {
+  if (i < 0) return; // Base case
+  process.stdout.write(arr[i] + (i > 0 ? ' ' : ''));
+  printReverse(arr, i - 1);
+}
+// Test Q1:
+// printReverse([1, 2, 3, 4], 3); // Output: 4 3 2 1
+
+
+/* ============================================================================
+Question 2: Sum of Array Elements using Recursion
+Ek array 'arr' aur size 'n' diya gaya hai. Recursion ka use karke 
+array ke sabhi elements ka sum (total) return karein.
+Example: Input: [10, 20, 30, 40] -> Output: 100
+============================================================================ */
+function sumArray(arr, i, n) {
+  if (i === n) return 0; // Base case
+  return arr[i] + sumArray(arr, i + 1, n);
+}
+// Test Q2:
+// console.log(sumArray([10, 20, 30, 40], 0, 4)); // Output: 100
+
+
+/* ============================================================================
+Question 3: Find Maximum Element in an Array Recursively
+Ek array 'arr' diya gaya hai. Bina kisi loop ke, recursion ki madad se 
+array ka sabse bada (maximum) element find karein.
+Example: Input: [3, 9, 2, 15, 6] -> Output: 15
+============================================================================ */
+function findMax(arr, i, n) {
+  if (i === n - 1) return arr[i]; // Base case: last element
+  let maxInRest = findMax(arr, i + 1, n);
+  return Math.max(arr[i], maxInRest);
+}
+// Test Q3:
+// console.log(findMax([3, 9, 2, 15, 6], 0, 5)); // Output: 15
+
+
+/* ============================================================================
+Question 4: Check if Array is Sorted (Ascending Order)
+Recursion ka use karke check karein ki diya gaya array ascending order 
+(chote se bada) mein sorted hai ya nahi. True ya False return karein.
+Example: Input: [1, 2, 5, 8] -> Output: true
+         Input: [1, 4, 2, 8] -> Output: false
+============================================================================ */
+function isSorted(arr, i, n) {
+  if (i === n - 1 || n === 0) return true; // Base case
+  if (arr[i] > arr[i + 1]) return false;
+  return isSorted(arr, i + 1, n);
+}
+// Test Q4:
+// console.log(isSorted([1, 2, 5, 8], 0, 4)); // Output: true
+
+
+/* ============================================================================
+Question 5: Find First Index of a Target Element
+Ek array 'arr' aur ek 'target' value di gayi hai. Recursion ka use karke 
+array mein 'target' jahan pehli baar aata hai uska index return karein. 
+Agar element nahi milta hai, toh -1 return karein.
+Example: Input: arr =, target = 2 -> Output: 1
+============================================================================ */
+function firstIndex(arr, i, n, target) {
+  if (i === n) return -1; // Base case: target nahi mila
+  if (arr[i] === target) return i; // Target mil gaya
+  return firstIndex(arr, i + 1, n, target);
+}
+// Test Q5:
+// console.log(firstIndex([4, 2, 7, 2, 9], 0, 5, 2)); // Output: 1

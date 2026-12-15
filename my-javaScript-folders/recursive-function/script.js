@@ -209,3 +209,49 @@ return dp[n-1][m-1];
 }
 
 console.log(pathfinding(3,3));
+
+// Q1: Ek string ko reverse karne ka function likho (e.g., "hello" -> "olleh")
+function reverseString(str) {
+  return str.split('').reverse().join('');
+}
+console.log(reverseString("hello")); // Output: "olleh"
+
+
+// Q2: Check karo ki di gayi string Palindrome hai ya nahi (e.g., "madam" -> true)
+function isPalindrome(str) {
+  const reversed = str.split('').reverse().join('');
+  return str === reversed;
+}
+console.log(isPalindrome("madam")); // Output: true
+
+
+// Q3: Ek array mein se sabse bada (largest) number find karo
+function findLargest(arr) {
+  return Math.max(...arr);
+}
+console.log(findLargest([10, 45, 2, 99, 23])); // Output: 99
+
+
+// Q4: Array ke sabhi numbers ka sum (yog) calculate karo
+function sumArray(arr) {
+  return arr.reduce((total, num) => total + num, 0);
+}
+console.log(sumArray([1, 2, 3, 4, 5])); // Output: 15
+
+
+// Q5: Array mein se duplicate values ko remove karo
+function removeDuplicates(arr) {
+  return [...new Set(arr)];
+}
+console.log(removeDuplicates([1, 2, 2, 3, 4, 4, 5])); // Output: [1, 2, 3, 4, 5]
+
+
+// Q6: Check karo ki diya gaya number Prime (abhajya) hai ya nahi
+function isPrime(num) {
+  if (num <= 1) return false;
+  for (let i = 2; i <= Math.sqrt(num); i++) {
+    if (num % i === 0) return false;
+  }
+  return true;
+}
+console.log(isPrime(7)); // Output: true

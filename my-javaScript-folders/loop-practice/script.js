@@ -1,38 +1,3 @@
-// Print 1-10 in js
-for (let i = 1; i<= 10; i++) {
-  console.log(i);
-}
-// Count Even before odd
-for (let i = 1; i <= 10; i++){
-}
-
-let count = 0;
-rl.on('line', (input) => {
-  const number = parseInt(input.trim());
-  count++;
-
-
-  if (number % 2 !== 0) {
-    console.log(count);
-    rl.close();
-  }
-});
-
-// DP Dynamic Programing
-/*🐀 Task 1: Rat in a Maze (All Directions)
-Problem Statement:
-You are given a square matrix grid of size N × N representing a maze. A rat starts its journey at the top-left corner (0, 0) and wants to reach the bottom-right corner (N-1, N-1) to find its food.
-The maze has the following rules:
-• A cell value of 1 represents an open path that the rat can walk through.
-• A cell value of 0 represents a blocked wall/obstacle that the rat cannot pass.
-• The rat can move in four directions: Down ('D'), Right ('R'), Left ('L'), and Up ('U').
-• The rat cannot visit the same cell more than once in a single path to avoid getting stuck in an infinite loop.
-Objective:
-Write a JavaScript function findMazeAllDirection(grid) that finds and returns an array containing all possible unique paths the rat can take from start to finish. The final list of paths must be sorted in alphabetical (lexicographical) order. If no valid path exists, return an empty array [].
-Example:
-• Input: grid = [[1, 0, 0], [1, 1, 0], [1, 1, 1]]
-• Expected Output: ["DDRR", "DRDR"]
-*/
 
 function findMazeAllDirection(grid){
   let n = grid.length;
@@ -148,3 +113,33 @@ function maxGoldCollectFromObstcle(grid){
 }
 
 
+function fizzBuzz(n){
+  for(let i=1; i<=n; i++){
+     if(i%5===0 && i%3===0){
+    console.log("FizzBuzz")
+  }
+  else if(i%3 === 0){
+    console.log("Fizz")
+  } else if(i%5 === 0){
+    console.log("Buzz")
+  } else{
+    console.log(i)
+  }
+}
+}
+fizzBuzz(15);
+
+function isPalindrome(str){
+  let right = str.length-1;
+  let left = 0;
+  while(left<right){
+    if(str[left] !==str[right]){
+     return false;
+    } 
+   left++;
+   right--;
+  }
+
+  return true;
+}
+console.log(isPalindrome("madam"));

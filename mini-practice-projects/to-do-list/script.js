@@ -26,6 +26,9 @@ function createTaskCard(text, targetListId){
         `
 
     } else if(targetListId === done-list){
-        
+        buttonsHTML = `<button class="btn-move" onclick="moveTask(this, 'working-list')">⬅️ Working</button>`;
     }
+
+
 }
+

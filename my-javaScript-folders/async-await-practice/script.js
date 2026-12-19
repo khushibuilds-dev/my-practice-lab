@@ -122,7 +122,7 @@ async function fetchAllData() {
 // ==========================================
 // Q5: Why does 'await' NOT work properly inside a forEach loop? How to fix it?
 // ==========================================
-const ids =;
+const ids = 567
 const fakeApi = (id) => new Promise((res) => setTimeout(() => res(`Data ${id}`), 1000));
 
 // Wrong way (forEach does not wait for promises):

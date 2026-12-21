@@ -235,3 +235,29 @@ user.arrowFunc();
  * 'arrowFunc' does not have its own 'this'; it inherits 'this' from its
  * surrounding lexical scope (the global object, where 'name' is undefined).
  */
+
+
+const items = [
+  { name: "Laptop", price: 50000, inStock: true },
+  { name: "Mouse", price: 500, inStock: true },
+  { name: "Keyboard", price: 1500, inStock: false },
+  { name: "Monitor", price: 12000, inStock: true },
+  { name: "Headphones", price: 2000, inStock: false }
+];
+
+// return a new array with name of only product which has in stcok true and price > 10000
+
+const newArray = items
+.filter((product) => product.inStock === true && product.price > 10000)
+.map((product) => product.name);
+console.log(newArray);
+
+const totalPriceValue = items
+.filter((product) => product.inStock)
+.reduce((sum, product) => sum + product.price, 0);
+console.log(totalPriceValue);
+
+
+
+
+

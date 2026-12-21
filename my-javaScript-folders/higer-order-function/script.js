@@ -131,13 +131,6 @@ function repeatTask(n, action) {
 repeatTask(3, (times) => {
   console.log(`Hello! Yeh baar number ${times} hai.`);
 });
-/* Output:
-Hello! Yeh baar number 1 hai.
-Hello! Yeh baar number 2 hai.
-Hello! Yeh baar number 3 hai.
-*/
-
-//  Function Returning Function (Greeting Generator)
 
 //  Yeh function ek naya function return karta hai (Closure concept)
 function createGreeter(greetingType) {
@@ -162,17 +155,27 @@ const userss = [
   { name: "Priya", age: 30 }
 ];
 
-// Sirf unhein filter karein jinki age 18 ya usse zyada hai
 const eligibleVoters = userss.filter(user => user.age >= 18);
 
 console.log(eligibleVoters);
-/* Output:
-[
-  { name: 'Rahul', age: 25 },
-  { name: 'Priya', age: 30 }
-]
+
+
+
+/*Solve these 3 tasks using console.log():
+1. Task 1 (.filter + .map): Get an array of names of students who passed (passed: true) AND scored above 80.
+	• Expected Output: ["Aarav", "Kabir"]
+2. Task 2 (.map): Create a new array of strings showing each student's result in this exact format: "Aarav: 85".
+	• Expected Output: ["Aarav: 85", "Diya: 42", "Kabir: 92", "Meera: 35", "Rohan: 78"]
+3. Task 3 (.filter + .reduce): Calculate the average score of only the students who passed.
 */
 
+const students = [
+  { name: "Aarav", score: 85, passed: true },
+  { name: "Diya", score: 42, passed: false },
+  { name: "Kabir", score: 92, passed: true },
+  { name: "Meera", score: 35, passed: false },
+  { name: "Rohan", score: 78, passed: true }
+];
 
 
 

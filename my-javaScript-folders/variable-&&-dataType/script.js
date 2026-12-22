@@ -56,3 +56,27 @@ function calculateAverageRating (){
   return Math.floor(sum/3);
 }
 console.log(calculateAverageRating())
+
+function countVowel(str2){
+  let count = 0
+  let str = str2.toLowerCase();
+
+  for(let i=0; i<str.length; i++){
+    if("aeiou".includes(str[i])){
+      count++
+    }
+  }
+  return count;
+}
+
+console.log(countVowel("AAAC"));
+{
+function check(num) {
+  console.log(num);
+}
+
+let x = 8;
+check(x++);
+console.log(x);
+
+}

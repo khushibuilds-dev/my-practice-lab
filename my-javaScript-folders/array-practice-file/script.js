@@ -503,7 +503,7 @@ console.log(arr4); // Output: [1, 3, 12, 0, 0]
 // ==========================================
 // 1. Array mein se sabse bada (Largest) number find karein
 // ==========================================
-const numbers =;
+const numbers =[2,3,4,5];
 
 const maxNum = Math.max(...numbers);
 console.log("Largest Number:", maxNum); // Output: 89
@@ -512,7 +512,7 @@ console.log("Largest Number:", maxNum); // Output: 89
 // ==========================================
 // 2. Array ko bina reverse() method use kiye ulta (Reverse) karein
 // ==========================================
-const originalArr =;
+const originalArr =[9,4,5,6,7,8];
 const reversedArr = [];
 
 for (let i = originalArr.length - 1; i >= 0; i--) {
@@ -524,7 +524,7 @@ console.log("Reversed Array:", reversedArr); // Output: [5, 4, 3, 2, 1]
 // ==========================================
 // 3. Array mein se duplicate elements hatayein (Remove Duplicates)
 // ==========================================
-const duplicateArr =;
+const duplicateArr =[1,2,34];
 
 const uniqueArr = [...new Set(duplicateArr)];
 console.log("Unique Array:", uniqueArr); // Output: [10, 20, 30, 40, 50]
@@ -533,7 +533,7 @@ console.log("Unique Array:", uniqueArr); // Output: [10, 20, 30, 40, 50]
 // ==========================================
 // 4. Array ke sabhi numbers ka total sum (jod) nikalein (reduce use karke)
 // ==========================================
-const marks =;
+const marks =[4,5,7,8,9];
 
 const totalMarks = marks.reduce((acc, current) => acc + current, 0);
 console.log("Total Marks:", totalMarks); // Output: 395
@@ -542,7 +542,7 @@ console.log("Total Marks:", totalMarks); // Output: 395
 // ==========================================
 // 5. Sirf Even (sam) numbers ko filter karke naya array banayein
 // ==========================================
-const mixedNumbers =;
+const mixedNumbers =[2,3,45,6];
 
 const evenNumbers = mixedNumbers.filter((num) => num % 2 === 0);
 console.log("Even Numbers:", evenNumbers); // Output: [22, 44, 66]
@@ -551,7 +551,7 @@ console.log("Even Numbers:", evenNumbers); // Output: [22, 44, 66]
 // ==========================================
 // 6. Array mein second largest (doosra sabse bada) number dhundhein
 // ==========================================
-const scores =;
+const scores =[4,5,6,76,7,8,9];
 
 // Pehle unique values nikal kar descending order mein sort karein
 const sortedScores = [...new Set(scores)].sort((a, b) => b - a);

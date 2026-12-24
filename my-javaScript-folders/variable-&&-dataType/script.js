@@ -80,3 +80,6 @@ check(x++);
 console.log(x);
 
 }
+
+// Pacticed cloning
+

@@ -30,3 +30,7 @@ for(let i=1; i<=n; i++){
         row += "*"
     }
 }
+
+function findSumofTargetIndex(arr, t){
+   
+}

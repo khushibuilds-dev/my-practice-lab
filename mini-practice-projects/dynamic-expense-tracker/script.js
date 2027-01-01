@@ -114,3 +114,9 @@ arr.forEach((item) => {
 
 });
 
+
+function sortStudents(arr) {
+    return arr
+        .map(student => student[0].replace(/\s+/g, ''))
+        .sort();
+}

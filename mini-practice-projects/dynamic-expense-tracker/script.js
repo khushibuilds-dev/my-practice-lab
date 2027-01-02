@@ -120,3 +120,32 @@ function sortStudents(arr) {
         .map(student => student[0].replace(/\s+/g, ''))
         .sort();
 }
+
+
+function pigLatin(word) {
+  // Check karein agar pehla letter vowel hai
+  if (/^[aeiou]/i.test(word)) {
+    return word + "way";
+  }
+
+  // Shuru ke saare consonants (first vowel se pehle tak) nikalen
+  const consonantCluster = word.match(/^[^aeiou]*/i)[0];
+  const restOfWord = word.slice(consonantCluster.length);
+
+  return restOfWord + consonantCluster + "ay";
+}
+
+// VS Code mein test karne ke liye examples:
+console.log(pigLatin("apple")); // Output: appleway
+console.log(pigLatin("hello")); // Output: ellohay
+console.log(pigLatin("glove")); // Output: oveglay
+function toSnakeCase(str) {
+  // Har capital letter se pehle '_' lagayein aur poore string ko lowercase kar dein
+  return str.replace(/([A-Z])/g, '_$1').toLowerCase();
+}
+
+// Test cases:
+console.log(toSnakeCase("helloWorld"));         // Output: hello_world
+console.log(toSnakeCase("convertToSnakeCase")); // Output: convert_to_snake_case
+console.log(toSnakeCase("javascript"));         // Output: javascript
+
